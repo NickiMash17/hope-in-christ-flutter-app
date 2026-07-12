@@ -76,6 +76,7 @@ function RootLayoutNav() {
         <Stack.Screen name="donation-success"   options={{ headerShown: false }} />
         <Stack.Screen name="ministry-connect"   options={{ headerShown: false }} />
         <Stack.Screen name="live-stream"        options={{ headerShown: false }} />
+        <Stack.Screen name="podcasts"           options={{ headerShown: false }} />
       </Stack>
       <FloatingMiniPlayer />
     </View>
