@@ -31,10 +31,20 @@ export function MiniPlayer({ title, speaker, isPlaying, onPlayPause, onClose }: 
         </View>
       </View>
       <View style={styles.controls}>
-        <Pressable onPress={onPlayPause} style={styles.btn}>
+        <Pressable
+          onPress={onPlayPause}
+          style={styles.btn}
+          accessibilityLabel={isPlaying ? "Pause sermon" : "Play sermon"}
+          accessibilityRole="button"
+        >
           <Ionicons name={isPlaying ? "pause" : "play"} size={22} color="#fff" />
         </Pressable>
-        <Pressable onPress={onClose} style={styles.btn}>
+        <Pressable
+          onPress={onClose}
+          style={styles.btn}
+          accessibilityLabel="Close mini player"
+          accessibilityRole="button"
+        >
           <Ionicons name="close" size={20} color="rgba(255,255,255,0.6)" />
         </Pressable>
       </View>

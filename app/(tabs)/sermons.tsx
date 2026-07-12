@@ -17,6 +17,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { router } from "expo-router";
 import * as Haptics from "expo-haptics";
 import { useSermons } from "@/lib/db";
+import type { Sermon } from "@/lib/supabase";
 import Colors from "@/constants/colors";
 import { fontFamily } from "@/lib/fonts";
 import { useTheme } from "@/lib/useTheme";
@@ -47,7 +48,7 @@ const categoryColors: Record<string, string> = {
 };
 
 // ─── Featured "Latest Sermon" hero card ─────────────────────────────────────
-function FeaturedSermonCard({ sermon, colors }: { sermon: any; colors: any }) {
+function FeaturedSermonCard({ sermon, colors }: { sermon: Sermon; colors: typeof Colors.light }) {
   if (!sermon) return null;
 
   return (
@@ -138,9 +139,9 @@ function SermonCard({
   colors,
   isFirst,
 }: {
-  sermon: any;
+  sermon: Sermon;
   isDark: boolean;
-  colors: any;
+  colors: typeof Colors.light;
   isFirst?: boolean;
 }) {
   const catColor = categoryColors[sermon.category] || Colors.primary;
@@ -227,7 +228,7 @@ function SermonCard({
 }
 
 // ─── X / Twitter recordings banner ──────────────────────────────────────────
-function RecordingsBanner({ isDark, colors }: { isDark: boolean; colors: any }) {
+function RecordingsBanner({ isDark, colors }: { isDark: boolean; colors: typeof Colors.light }) {
   const cardColors: [string, string] = isDark ? ['#1a0f2e', '#0d1a3a'] : [colors.card, colors.surface];
   const cardText = { color: colors.text };
   const cardSubText = { color: colors.textSecondary };

@@ -189,11 +189,8 @@ export async function submitPrayerRequest(
   if (error) throw new Error(error.message ?? JSON.stringify(error));
 }
 
-export async function incrementPrayerCount(id: string, currentCount: number): Promise<void> {
-  const { error } = await supabase
-    .from('prayer_requests')
-    .update({ prayer_count: currentCount + 1 })
-    .eq('id', id);
+export async function incrementPrayerCount(id: string): Promise<void> {
+  const { error } = await supabase.rpc('increment_prayer_count', { prayer_id: id });
   if (error) throw error;
 }
 

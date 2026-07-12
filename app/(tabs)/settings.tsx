@@ -14,6 +14,7 @@ import { Ionicons } from "@expo/vector-icons";
 import { LinearGradient } from "expo-linear-gradient";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useRouter } from "expo-router";
+import Constants from "expo-constants";
 import * as Haptics from "expo-haptics";
 import { useTheme } from "@/lib/useTheme";
 import { fontFamily } from "@/lib/fonts";
@@ -409,7 +410,7 @@ export default function SettingsScreen() {
                 Hope In Christ Ministries
               </Text>
               <Text style={styles.appVersion}>
-                Version 2.0.0
+                Version {Constants.expoConfig?.version ?? '2.0.0'}
               </Text>
               <Text style={[styles.appDescription, cardSubText]}>
                 Empowering lives through faith and bringing hope to communities

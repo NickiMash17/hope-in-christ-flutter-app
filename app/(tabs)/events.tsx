@@ -18,6 +18,7 @@ import Colors from "@/constants/colors";
 import { fontFamily } from "@/lib/fonts";
 import { useTheme } from "@/lib/useTheme";
 import { useEvents } from "@/lib/db";
+import type { Event } from "@/lib/supabase";
 import { useResponsiveLayout } from "@/lib/layout";
 import { EventCountdown } from "@/components/EventCountdown";
 import { SkeletonLoader } from "@/components/SkeletonLoader";
@@ -42,9 +43,9 @@ function FeaturedEventCard({
   isDark,
   colors,
 }: {
-  event: any;
+  event: Event;
   isDark: boolean;
-  colors: any;
+  colors: typeof Colors.light;
 }) {
   const dateObj = new Date(event.date);
   const day = dateObj.getDate();
@@ -153,9 +154,9 @@ function EventCard({
   isDark,
   colors,
 }: {
-  event: any;
+  event: Event;
   isDark: boolean;
-  colors: any;
+  colors: typeof Colors.light;
 }) {
   const dateObj = new Date(event.date);
   const day = dateObj.getDate();

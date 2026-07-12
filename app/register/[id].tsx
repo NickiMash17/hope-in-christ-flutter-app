@@ -85,6 +85,11 @@ export default function RegisterScreen() {
       Alert.alert('Missing Information', 'Please fill in all required fields.');
       return;
     }
+    const emailVal = email.trim();
+    if (!emailVal.includes('@') || !emailVal.includes('.') || emailVal.indexOf('@') === 0) {
+      Alert.alert('Invalid Email', 'Please enter a valid email address.');
+      return;
+    }
     setIsSubmitting(true);
     if (Platform.OS !== 'web') Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
 
@@ -304,6 +309,8 @@ export default function RegisterScreen() {
                 placeholder="Enter phone number"
                 placeholderTextColor={isDark ? 'rgba(255,255,255,0.3)' : 'rgba(0,0,0,0.3)'}
                 keyboardType="phone-pad"
+                textContentType="telephoneNumber"
+                autoComplete="tel"
                 selectionColor={Colors.primary}
               />
             </View>
@@ -318,6 +325,8 @@ export default function RegisterScreen() {
                 placeholderTextColor={isDark ? 'rgba(255,255,255,0.3)' : 'rgba(0,0,0,0.3)'}
                 keyboardType="email-address"
                 autoCapitalize="none"
+                textContentType="emailAddress"
+                autoComplete="email"
                 selectionColor={Colors.primary}
               />
             </View>
