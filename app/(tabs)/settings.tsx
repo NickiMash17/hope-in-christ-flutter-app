@@ -81,7 +81,7 @@ export default function SettingsScreen() {
         router.push("/live-stream");
         break;
       case "youtube":
-        router.push("/youtube-sermons");
+        router.push("/podcasts");
         break;
       case "about":
         router.push("/about");

@@ -24,6 +24,7 @@ import { useChatMessages, sendChatMessage } from '@/lib/db';
 import type { ChatMessage } from '@/lib/supabase';
 import { useResponsiveLayout } from '@/lib/layout';
 import { filterProfanity } from '@/lib/profanity';
+import { checkRateLimit } from '@/lib/rateLimiter';
 
 const CHANNEL_INFO: Record<string, { name: string; color: string }> = {
   prayer: { name: 'Prayer Requests', color: Colors.primary },
@@ -130,6 +131,13 @@ export default function ChatScreen() {
 
   const handleSend = useCallback(async () => {
     if (!inputText.trim() || !nickname || isSending) return;
+
+    const { allowed } = await checkRateLimit(`chat_${channel}`, 10_000, 5);
+    if (!allowed) {
+      Alert.alert('Too Many Messages', 'Please wait a moment before sending again.');
+      return;
+    }
+
     if (Platform.OS !== 'web') Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
 
     const text = filterProfanity(inputText.trim());

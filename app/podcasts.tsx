@@ -79,7 +79,7 @@ function PodcastCard({ item, isDark, colors }: { item: PodcastAppearance; isDark
   );
 }
 
-export default function YouTubeSermonsScreen() {
+export default function PodcastsScreen() {
   const { colors, isDark } = useTheme();
   const layout = useResponsiveLayout();
   const insets = useSafeAreaInsets();
@@ -96,7 +96,6 @@ export default function YouTubeSermonsScreen() {
       <View style={styles.orbPrimary} />
       <View style={styles.orbSecondary} />
 
-      {/* Nav bar */}
       <View style={[styles.navBar, { paddingTop: (Platform.OS === "web" ? 67 : insets.top) + 4 }]}>
         <Pressable onPress={() => router.back()} style={styles.backButton}>
           <Ionicons name="chevron-back" size={24} color={colors.text} />
@@ -110,7 +109,6 @@ export default function YouTubeSermonsScreen() {
         contentContainerStyle={[styles.content, { paddingHorizontal: layout.horizontalPadding }]}
       >
         <View style={layout.maxWidthStyle}>
-          {/* Hero */}
           <LinearGradient
             colors={isDark ? ["#4A235A", "#1a1a2e"] : ["#6B3AA0", "#4A235A"]}
             start={{ x: 0, y: 0 }}
@@ -130,7 +128,6 @@ export default function YouTubeSermonsScreen() {
             </View>
           </LinearGradient>
 
-          {/* Podcast list */}
           <View style={styles.listSection}>
             <View style={styles.sectionHeader}>
               <View style={[styles.sectionAccent, { backgroundColor: Colors.primary }]} />
@@ -167,9 +164,7 @@ export default function YouTubeSermonsScreen() {
 
 const styles = StyleSheet.create({
   container: { flex: 1 },
-
   atmosphere: { ...StyleSheet.absoluteFillObject },
-
   orbPrimary: {
     position: "absolute",
     top: -120,
@@ -188,8 +183,6 @@ const styles = StyleSheet.create({
     borderRadius: 100,
     backgroundColor: "rgba(255,0,0,0.06)",
   },
-
-  // ── Nav bar ──
   navBar: {
     flexDirection: "row",
     alignItems: "center",
@@ -210,14 +203,10 @@ const styles = StyleSheet.create({
     textAlign: "center",
   },
   navPlaceholder: { width: 36 },
-
-  // ── Scroll content ──
   content: {
     paddingVertical: 12,
     paddingBottom: 60,
   },
-
-  // ── Hero ──
   heroCard: {
     borderRadius: 24,
     padding: 32,
@@ -261,53 +250,6 @@ const styles = StyleSheet.create({
     lineHeight: 21,
     marginBottom: 24,
   },
-  subscribeButton: {
-    borderRadius: 14,
-    overflow: "hidden",
-    marginBottom: 16,
-    shadowColor: "#FF0000",
-    shadowOffset: { width: 0, height: 6 },
-    shadowOpacity: 0.35,
-    shadowRadius: 12,
-    elevation: 8,
-  },
-  subscribeGradient: {
-    flexDirection: "row",
-    alignItems: "center",
-    paddingHorizontal: 26,
-    paddingVertical: 14,
-    gap: 9,
-  },
-  subscribeText: {
-    fontSize: 15,
-    fontFamily: fontFamily.bold,
-    color: "#fff",
-  },
-  availableNowText: {
-    fontSize: 12,
-    fontFamily: fontFamily.regular,
-    color: "rgba(255,255,255,0.65)",
-    marginBottom: 10,
-    textAlign: "center",
-  },
-  twitterButton: {
-    flexDirection: "row",
-    alignItems: "center",
-    backgroundColor: "rgba(255,255,255,0.15)",
-    paddingHorizontal: 20,
-    paddingVertical: 10,
-    borderRadius: 12,
-    gap: 7,
-    borderWidth: 1,
-    borderColor: "rgba(255,255,255,0.22)",
-  },
-  twitterButtonText: {
-    fontSize: 14,
-    fontFamily: fontFamily.semiBold,
-    color: "#fff",
-  },
-
-  // ── Section headers ──
   sectionHeader: {
     flexDirection: "row",
     alignItems: "center",
@@ -323,155 +265,6 @@ const styles = StyleSheet.create({
     fontSize: 22,
     fontFamily: fontFamily.extraBold,
   },
-
-  // ── Features ──
-  featuresSection: {
-    marginBottom: 28,
-  },
-  featureCard: {
-    flexDirection: "row",
-    padding: 16,
-    borderRadius: 18,
-    marginBottom: 10,
-    alignItems: "center",
-    borderWidth: 1,
-    shadowColor: "#241063",
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.08,
-    shadowRadius: 10,
-    elevation: 4,
-  },
-  featureIcon: {
-    width: 50,
-    height: 50,
-    borderRadius: 15,
-    alignItems: "center",
-    justifyContent: "center",
-    marginRight: 16,
-  },
-  featureContent: { flex: 1 },
-  featureTitle: {
-    fontSize: 15,
-    fontFamily: fontFamily.bold,
-    marginBottom: 4,
-  },
-  featureDescription: {
-    fontSize: 13,
-    fontFamily: fontFamily.regular,
-    lineHeight: 19,
-  },
-
-  // ── Preview ──
-  previewSection: {
-    marginBottom: 28,
-  },
-  videoCard: {
-    borderRadius: 18,
-    marginBottom: 14,
-    overflow: "hidden",
-    borderWidth: 1,
-    shadowColor: "#241063",
-    shadowOffset: { width: 0, height: 6 },
-    shadowOpacity: 0.1,
-    shadowRadius: 14,
-    elevation: 5,
-  },
-  thumbnailWrap: {
-    position: "relative",
-  },
-  thumbnail: {
-    width: "100%",
-    height: 180,
-  },
-  thumbnailOverlay: {
-    position: "absolute",
-    top: 0,
-    left: 0,
-    right: 0,
-    bottom: 0,
-    justifyContent: "flex-end",
-    padding: 12,
-  },
-  comingSoonBadge: {
-    flexDirection: "row",
-    alignItems: "center",
-    backgroundColor: "rgba(255,165,0,0.9)",
-    paddingHorizontal: 10,
-    paddingVertical: 5,
-    borderRadius: 10,
-    alignSelf: "flex-start",
-    gap: 5,
-  },
-  comingSoonText: {
-    fontSize: 11,
-    fontFamily: fontFamily.bold,
-    color: "#fff",
-  },
-  videoInfo: {
-    padding: 16,
-    gap: 6,
-  },
-  videoTitle: {
-    fontSize: 16,
-    fontFamily: fontFamily.bold,
-  },
-  videoDescription: {
-    fontSize: 13,
-    fontFamily: fontFamily.regular,
-    lineHeight: 19,
-  },
-  videoMeta: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 6,
-    marginTop: 2,
-  },
-  videoDate: {
-    fontSize: 12,
-    fontFamily: fontFamily.regular,
-  },
-
-  // ── CTA ──
-  ctaSection: {
-    alignItems: "center",
-    paddingVertical: 8,
-    paddingBottom: 24,
-  },
-  ctaTitle: {
-    fontSize: 22,
-    fontFamily: fontFamily.extraBold,
-    marginBottom: 8,
-    textAlign: "center",
-  },
-  ctaDescription: {
-    fontSize: 14,
-    fontFamily: fontFamily.regular,
-    textAlign: "center",
-    lineHeight: 21,
-    marginBottom: 20,
-  },
-  socialButtons: {
-    flexDirection: "row",
-    flexWrap: "wrap",
-    gap: 10,
-    justifyContent: "center",
-  },
-  socialButton: {
-    flexDirection: "row",
-    alignItems: "center",
-    paddingHorizontal: 16,
-    paddingVertical: 12,
-    borderRadius: 14,
-    gap: 8,
-    borderWidth: 1,
-    borderColor: "rgba(91,44,142,0.1)",
-  },
-  socialButtonText: {
-    fontSize: 13,
-    fontFamily: fontFamily.semiBold,
-  },
-
-  // ── Podcast cards ──
   listSection: {
     marginBottom: 28,
   },
@@ -534,8 +327,6 @@ const styles = StyleSheet.create({
     fontSize: 11,
     fontFamily: fontFamily.bold,
   },
-
-  // ── Empty state ──
   emptyState: {
     alignItems: "center",
     paddingTop: 40,

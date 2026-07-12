@@ -22,9 +22,10 @@ import Colors from "@/constants/colors";
 import { MINISTRY_INFO, SCHEDULE } from "@/lib/ministry-data";
 import { useEvents, useSermons } from "@/lib/db";
 import { useIsLiveNow } from "@/lib/useIsLiveNow";
-import { GlassCard } from "@/components/GlassCard";
-
 import { PremiumStats } from "@/components/PremiumStats";
+import { FeaturedSermonSection } from "@/components/home/FeaturedSermonSection";
+import { ScheduleSection } from "@/components/home/ScheduleSection";
+import { LocationSection } from "@/components/home/LocationSection";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { CONTENT_MAX_WIDTH, useResponsiveLayout } from "@/lib/layout";
 
@@ -156,7 +157,7 @@ export function PremiumHomeScreen() {
         router.push("/(tabs)/events");
         break;
       case "youtube":
-        router.push("/youtube-sermons");
+        router.push("/podcasts");
         break;
       case "schedule":
         router.push("/schedule");
@@ -429,55 +430,13 @@ export function PremiumHomeScreen() {
 
           <View style={styles.sectionContainer}>
             <View style={styles.sectionHeader}>
-              <View
-                style={[styles.sectionAccent, { backgroundColor: colors.tint }]}
-              />
-              <Text style={[styles.sectionTitle, { color: colors.text }]}>
-                Featured Sermon
-              </Text>
+              <View style={[styles.sectionAccent, { backgroundColor: colors.tint }]} />
+              <Text style={[styles.sectionTitle, { color: colors.text }]}>Featured Sermon</Text>
             </View>
-            <Pressable
+            <FeaturedSermonSection
+              sermon={featuredSermon}
               onPress={() => handlePress("sermon")}
-              style={({ pressed }) => ({
-                transform: [{ scale: pressed ? 0.985 : 1 }],
-              })}
-            >
-              <GlassCard style={styles.sermonCard}>
-                <Image
-                  source={
-                    featuredSermon?.thumbnail_url
-                      ? { uri: featuredSermon.thumbnail_url }
-                      : require("@/assets/new/pastor teaching congregants.jpeg")
-                  }
-                  style={styles.sermonImage}
-                  contentFit="cover"
-                />
-                <LinearGradient
-                  colors={["transparent", "rgba(0,0,0,0.92)"]}
-                  style={styles.sermonOverlay}
-                >
-                  {/* centre play button */}
-                  <View style={styles.sermonPlayBtn} pointerEvents="none">
-                    <LinearGradient colors={["rgba(91,44,142,0.9)", "rgba(36,113,163,0.9)"]} style={styles.sermonPlayGradient}>
-                      <Ionicons name="play" size={22} color="#fff" />
-                    </LinearGradient>
-                  </View>
-                  <View style={styles.sermonBadge}>
-                    <Ionicons name="mic" size={13} color="#fff" />
-                    <Text style={styles.sermonBadgeText}>Latest Sermon</Text>
-                  </View>
-                  <Text style={styles.sermonTitle}>
-                    {featuredSermon?.title ?? "Powerful Teaching from the Word"}
-                  </Text>
-                  <View style={styles.sermonSpeakerRow}>
-                    <Ionicons name="person-circle-outline" size={15} color="rgba(255,255,255,0.7)" />
-                    <Text style={styles.sermonSpeaker}>
-                      {featuredSermon?.speaker ?? "Senior Pastor"}
-                    </Text>
-                  </View>
-                </LinearGradient>
-              </GlassCard>
-            </Pressable>
+            />
           </View>
 
           {todaySchedule && (
@@ -486,33 +445,10 @@ export function PremiumHomeScreen() {
                 <View style={[styles.sectionAccent, { backgroundColor: colors.tint }]} />
                 <Text style={[styles.sectionTitle, { color: colors.text }]}>Today&apos;s Schedule</Text>
               </View>
-              <LinearGradient colors={cardColors} style={[styles.scheduleCard, { borderColor: isDark ? 'rgba(255,255,255,0.06)' : colors.border }]}>
-                {/* card header */}
-                <View style={styles.scheduleHeader}>
-                  <View style={styles.scheduleDayRow}>
-                    <LinearGradient colors={["#5B2C8E", "#2471A3"]} style={styles.scheduleDayBadge}>
-                      <Ionicons name="today" size={13} color="#fff" />
-                      <Text style={styles.scheduleDayText}>{todaySchedule.day}</Text>
-                    </LinearGradient>
-                  </View>
-                  <Pressable onPress={() => handlePress("schedule")} style={styles.scheduleViewAll}>
-                    <Text style={styles.moreText}>View all</Text>
-                    <Ionicons name="chevron-forward" size={12} color="#5B2C8E" />
-                  </Pressable>
-                </View>
-                {/* time rows */}
-                <View style={styles.scheduleItems}>
-                  {todaySchedule.items.slice(0, 3).map((item, idx) => (
-                    <View key={idx} style={[styles.scheduleItem, idx > 0 && { borderTopWidth: 0.5, borderTopColor: isDark ? "rgba(255,255,255,0.06)" : colors.border }]}>
-                      <View style={styles.scheduleTimePill}>
-                        <Text style={[styles.scheduleTimeText, cardSubText]}>{item.time}</Text>
-                      </View>
-                      <View style={styles.scheduleTimeDot} />
-                      <Text style={[styles.scheduleItemTitle, cardText]}>{item.title}</Text>
-                    </View>
-                  ))}
-                </View>
-              </LinearGradient>
+              <ScheduleSection
+                schedule={todaySchedule}
+                onViewAll={() => handlePress("schedule")}
+              />
             </View>
           )}
 
@@ -521,27 +457,7 @@ export function PremiumHomeScreen() {
               <View style={[styles.sectionAccent, { backgroundColor: colors.tint }]} />
               <Text style={[styles.sectionTitle, { color: colors.text }]}>Visit Us</Text>
             </View>
-            <Pressable onPress={() => handlePress("maps")} style={({ pressed }) => ({ opacity: pressed ? 0.88 : 1, transform: [{ scale: pressed ? 0.985 : 1 }] })}>
-              <LinearGradient colors={cardColors} style={[styles.locationCard, { borderColor: isDark ? 'rgba(255,255,255,0.07)' : colors.border }]}>
-                <LinearGradient colors={["#2471A3", "#5B2C8E"]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 0 }} style={styles.locationTopBar} />
-                <View style={styles.locationHeader}>
-                  <LinearGradient colors={[Colors.accentBlue, Colors.primary]} style={styles.locationIconWrap}>
-                    <Ionicons name="location" size={20} color="#fff" />
-                  </LinearGradient>
-                  <View style={styles.locationTextContainer}>
-                    <Text style={[styles.locationTitle, cardText]}>Our Location</Text>
-                    <Text style={[styles.locationAddress, cardSubText]}>{MINISTRY_INFO.address}</Text>
-                  </View>
-                  <View style={[styles.locationArrow, { backgroundColor: isDark ? "rgba(255,255,255,0.12)" : colors.border }]}>
-                    <Ionicons name="navigate" size={16} color={isDark ? "#fff" : colors.text} />
-                  </View>
-                </View>
-                <View style={styles.locationFooter}>
-                  <Ionicons name="map-outline" size={13} color={isDark ? "rgba(255,255,255,0.4)" : colors.textSecondary} />
-                  <Text style={[styles.locationFooterText, cardSubText]}>Tap to open in Maps</Text>
-                </View>
-              </LinearGradient>
-            </Pressable>
+            <LocationSection onPress={() => handlePress("maps")} />
           </View>
 
           <View style={styles.footer}>
@@ -723,124 +639,6 @@ const styles = StyleSheet.create({
     fontSize: 14,
     fontFamily: fontFamily.bold,
   },
-  sermonCard: {
-    height: 220,
-    borderRadius: 20,
-    overflow: "hidden",
-  },
-  sermonImage: {
-    width: "100%",
-    height: "100%",
-    position: "absolute",
-  },
-  sermonOverlay: {
-    flex: 1,
-    justifyContent: "flex-end",
-    padding: 18,
-    gap: 6,
-  },
-  sermonBadge: {
-    flexDirection: "row",
-    alignItems: "center",
-    backgroundColor: "rgba(91,44,142,0.9)",
-    paddingHorizontal: 10,
-    paddingVertical: 5,
-    borderRadius: 14,
-    alignSelf: "flex-start",
-    gap: 5,
-  },
-  sermonBadgeText: {
-    color: "#fff",
-    fontSize: 12,
-    fontFamily: fontFamily.semiBold,
-  },
-  sermonTitle: {
-    color: "#fff",
-    fontSize: 18,
-    fontFamily: fontFamily.bold,
-  },
-  sermonSpeaker: {
-    color: "rgba(255,255,255,0.88)",
-    fontSize: 13,
-    fontFamily: fontFamily.medium,
-  },
-  scheduleCard: {
-    borderRadius: 20,
-    overflow: "hidden",
-    shadowColor: "#5B2C8E",
-    shadowOffset: { width: 0, height: 6 },
-    shadowOpacity: 0.22,
-    shadowRadius: 14,
-    elevation: 7,
-    borderWidth: 1,
-    borderColor: "rgba(255,255,255,0.06)",
-  },
-  scheduleHeader: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
-    padding: 16,
-    paddingBottom: 12,
-  },
-  scheduleItems: {
-    paddingHorizontal: 14,
-    paddingBottom: 14,
-    gap: 0,
-  },
-  scheduleItem: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 10,
-    paddingVertical: 10,
-  },
-  scheduleTimeText: {
-    color: "rgba(255,255,255,0.75)",
-    fontSize: 11,
-    fontFamily: fontFamily.semiBold,
-  },
-  scheduleItemTitle: {
-    flex: 1,
-    fontSize: 13,
-    fontFamily: fontFamily.medium,
-    color: "#fff",
-  },
-  moreText: {
-    color: "#5B2C8E",
-    fontSize: 12,
-    fontFamily: fontFamily.semiBold,
-  },
-  locationCard: {
-    borderRadius: 20,
-    overflow: "hidden",
-    shadowColor: "#000",
-    shadowOffset: { width: 0, height: 5 },
-    shadowOpacity: 0.22,
-    shadowRadius: 12,
-    elevation: 7,
-    borderWidth: 1,
-    borderColor: "rgba(255,255,255,0.07)",
-  },
-  locationHeader: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 14,
-    padding: 16,
-  },
-  locationTextContainer: {
-    flex: 1,
-    gap: 3,
-  },
-  locationTitle: {
-    fontSize: 15,
-    fontFamily: fontFamily.bold,
-    color: "#fff",
-  },
-  locationAddress: {
-    fontSize: 12,
-    fontFamily: fontFamily.regular,
-    lineHeight: 17,
-    color: "rgba(255,255,255,0.6)",
-  },
   footer: {
     alignItems: "center",
     paddingVertical: 24,
@@ -854,63 +652,6 @@ const styles = StyleSheet.create({
   footerSubtext: {
     fontSize: 10,
     fontFamily: fontFamily.regular,
-  },
-
-  // ── sermon play overlay ──
-  sermonPlayBtn: {
-    position: "absolute",
-    top: 0, left: 0, right: 0, bottom: 0,
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  sermonPlayGradient: {
-    width: 52, height: 52, borderRadius: 26,
-    alignItems: "center", justifyContent: "center",
-    shadowColor: "#000", shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.4, shadowRadius: 8, elevation: 8,
-  },
-  sermonSpeakerRow: {
-    flexDirection: "row", alignItems: "center", gap: 5,
-  },
-
-  // ── schedule card ──
-  scheduleDayRow: { flexDirection: "row", alignItems: "center" },
-  scheduleDayBadge: {
-    flexDirection: "row", alignItems: "center", gap: 5,
-    paddingHorizontal: 12, paddingVertical: 5, borderRadius: 16,
-  },
-  scheduleDayText: { fontSize: 12, fontFamily: fontFamily.bold, color: "#fff" },
-  scheduleViewAll: { flexDirection: "row", alignItems: "center", gap: 2 },
-  scheduleTimePill: {
-    backgroundColor: "rgba(91,44,142,0.35)",
-    paddingHorizontal: 8, paddingVertical: 3, borderRadius: 8,
-    minWidth: 96,
-  },
-  scheduleTimeDot: {
-    width: 6, height: 6, borderRadius: 3,
-    backgroundColor: "#5B2C8E",
-  },
-
-  // ── location card ──
-  locationTopBar: { height: 3 },
-  locationIconWrap: {
-    width: 42, height: 42, borderRadius: 14,
-    alignItems: "center", justifyContent: "center",
-    shadowColor: "#00897B", shadowOffset: { width: 0, height: 3 },
-    shadowOpacity: 0.4, shadowRadius: 6, elevation: 6,
-  },
-  locationArrow: {
-    width: 34, height: 34, borderRadius: 17,
-    backgroundColor: "rgba(255,255,255,0.12)",
-    alignItems: "center", justifyContent: "center",
-  },
-  locationFooter: {
-    flexDirection: "row", alignItems: "center", gap: 5,
-    paddingHorizontal: 18, paddingBottom: 14,
-  },
-  locationFooterText: {
-    fontSize: 11, fontFamily: fontFamily.regular,
-    color: "rgba(255,255,255,0.38)",
   },
 
   // ── hero divider ──

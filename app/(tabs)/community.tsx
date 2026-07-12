@@ -28,20 +28,10 @@ import {
 } from "@/lib/db";
 import type { PrayerRequest } from "@/lib/supabase";
 import { SkeletonLoader } from "@/components/SkeletonLoader";
+import { timeAgo } from "@/lib/utils";
+import { checkRateLimit } from "@/lib/rateLimiter";
 
 const communityHero = require("@/assets/new/worship team 2.jpeg") as number;
-
-function timeAgo(dateStr: string): string {
-  const diff = Date.now() - new Date(dateStr).getTime();
-  const mins = Math.floor(diff / 60000);
-  if (mins < 1) return "just now";
-  if (mins < 60) return `${mins}m ago`;
-  const hrs = Math.floor(mins / 60);
-  if (hrs < 24) return `${hrs}h ago`;
-  const days = Math.floor(hrs / 24);
-  if (days < 7) return `${days}d ago`;
-  return new Date(dateStr).toLocaleDateString("en-ZA", { day: "numeric", month: "short" });
-}
 
 function PrayerCard({
   prayer,
@@ -197,6 +187,12 @@ export default function CommunityScreen() {
         "Name Required",
         "Please enter your name or enable anonymous submission.",
       );
+      return;
+    }
+    const { allowed, retryAfterMs } = await checkRateLimit("prayer_submit", 60_000, 3);
+    if (!allowed) {
+      const secs = Math.ceil(retryAfterMs / 1000);
+      Alert.alert("Please Slow Down", `You can submit another request in ${secs}s.`);
       return;
     }
     setIsSubmitting(true);
