@@ -19,6 +19,7 @@ import Colors from '@/constants/colors';
 import { fontFamily } from '@/lib/fonts';
 import { useTheme } from '@/lib/useTheme';
 import { useEvent, submitEventRegistration } from '@/lib/db';
+import { isValidEmail } from '@/lib/utils';
 import { useResponsiveLayout } from '@/lib/layout';
 import { SkeletonLoader } from '@/components/SkeletonLoader';
 
@@ -48,7 +49,12 @@ export default function RegisterScreen() {
 
   const navBar = (
     <View style={[styles.navBar, { paddingTop: (Platform.OS === 'web' ? webTopInset : insets.top) + 4 }]}>
-      <Pressable onPress={() => router.back()} style={styles.backButton}>
+      <Pressable
+        onPress={() => router.back()}
+        style={styles.backButton}
+        accessibilityLabel="Go back"
+        accessibilityRole="button"
+      >
         <Ionicons name="chevron-back" size={24} color={colors.text} />
       </Pressable>
       <Text style={[styles.navTitle, { color: colors.text }]}>Register</Text>
@@ -85,8 +91,7 @@ export default function RegisterScreen() {
       Alert.alert('Missing Information', 'Please fill in all required fields.');
       return;
     }
-    const emailVal = email.trim();
-    if (!emailVal.includes('@') || !emailVal.includes('.') || emailVal.indexOf('@') === 0) {
+    if (!isValidEmail(email)) {
       Alert.alert('Invalid Email', 'Please enter a valid email address.');
       return;
     }
@@ -285,6 +290,9 @@ export default function RegisterScreen() {
                   placeholder="Enter first name"
                   placeholderTextColor={isDark ? 'rgba(255,255,255,0.3)' : 'rgba(0,0,0,0.3)'}
                   selectionColor={Colors.primary}
+                  accessibilityLabel="First name"
+                  textContentType="givenName"
+                  autoComplete="given-name"
                 />
               </View>
               <View style={styles.formField}>
@@ -296,6 +304,9 @@ export default function RegisterScreen() {
                   placeholder="Enter surname"
                   placeholderTextColor={isDark ? 'rgba(255,255,255,0.3)' : 'rgba(0,0,0,0.3)'}
                   selectionColor={Colors.primary}
+                  accessibilityLabel="Surname"
+                  textContentType="familyName"
+                  autoComplete="family-name"
                 />
               </View>
             </View>
@@ -312,6 +323,7 @@ export default function RegisterScreen() {
                 textContentType="telephoneNumber"
                 autoComplete="tel"
                 selectionColor={Colors.primary}
+                accessibilityLabel="Phone number"
               />
             </View>
 
@@ -328,6 +340,7 @@ export default function RegisterScreen() {
                 textContentType="emailAddress"
                 autoComplete="email"
                 selectionColor={Colors.primary}
+                accessibilityLabel="Email address"
               />
             </View>
 
@@ -347,6 +360,9 @@ export default function RegisterScreen() {
                         { backgroundColor: isDark ? 'rgba(255,255,255,0.07)' : colors.background, borderColor: isDark ? 'rgba(255,255,255,0.1)' : colors.border },
                         ticketType === t && styles.optionChipActive,
                       ]}
+                      accessibilityRole="button"
+                      accessibilityLabel={`Ticket type: ${t}`}
+                      accessibilityState={{ selected: ticketType === t }}
                     >
                       <Text style={[styles.optionText, { color: ticketType === t ? '#fff' : (isDark ? 'rgba(255,255,255,0.55)' : colors.textSecondary) }]}>{t}</Text>
                     </Pressable>
@@ -371,6 +387,9 @@ export default function RegisterScreen() {
                         { backgroundColor: isDark ? 'rgba(255,255,255,0.07)' : colors.background, borderColor: isDark ? 'rgba(255,255,255,0.1)' : colors.border },
                         attendanceType === a && styles.optionChipActiveBlue,
                       ]}
+                      accessibilityRole="button"
+                      accessibilityLabel={`Attendance: ${a}`}
+                      accessibilityState={{ selected: attendanceType === a }}
                     >
                       <Text style={[styles.optionText, { color: attendanceType === a ? '#fff' : (isDark ? 'rgba(255,255,255,0.55)' : colors.textSecondary) }]}>{a}</Text>
                     </Pressable>
@@ -379,7 +398,14 @@ export default function RegisterScreen() {
               </View>
             )}
 
-            <Pressable onPress={handleSubmit} disabled={isSubmitting} style={[styles.submitButton, { opacity: isSubmitting ? 0.7 : 1 }]}>
+            <Pressable
+              onPress={handleSubmit}
+              disabled={isSubmitting}
+              style={[styles.submitButton, { opacity: isSubmitting ? 0.7 : 1 }]}
+              accessibilityRole="button"
+              accessibilityLabel={isSubmitting ? 'Submitting registration' : 'Complete registration'}
+              accessibilityState={{ disabled: isSubmitting }}
+            >
               <LinearGradient
                 colors={[Colors.primary, Colors.accentBlue]}
                 start={{ x: 0, y: 0 }}

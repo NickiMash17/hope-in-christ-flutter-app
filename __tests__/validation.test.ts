@@ -1,15 +1,4 @@
-// Pure validation logic extracted from register/[id].tsx and community.tsx
-// Tests the business rules without rendering any UI.
-
-function isValidEmail(email: string): boolean {
-  const e = email.trim();
-  return e.includes('@') && e.includes('.') && e.indexOf('@') !== 0;
-}
-
-function isValidPhone(phone: string): boolean {
-  const cleaned = phone.replace(/\s/g, '');
-  return /^[0-9+\-()]{7,15}$/.test(cleaned);
-}
+import { isValidEmail, isValidPhone } from '@/lib/utils';
 
 describe('isValidEmail', () => {
   it('accepts a normal email', () => {
@@ -24,7 +13,7 @@ describe('isValidEmail', () => {
     expect(isValidEmail('@nodomain.com')).toBe(false);
   });
 
-  it('rejects missing dot', () => {
+  it('rejects missing dot in domain', () => {
     expect(isValidEmail('user@nodot')).toBe(false);
   });
 
@@ -35,6 +24,14 @@ describe('isValidEmail', () => {
   it('rejects empty string', () => {
     expect(isValidEmail('')).toBe(false);
   });
+
+  it('rejects whitespace-only string', () => {
+    expect(isValidEmail('   ')).toBe(false);
+  });
+
+  it('rejects domain ending with a dot', () => {
+    expect(isValidEmail('user@domain.')).toBe(false);
+  });
 });
 
 describe('isValidPhone', () => {
@@ -42,12 +39,16 @@ describe('isValidPhone', () => {
     expect(isValidPhone('0821234567')).toBe(true);
   });
 
-  it('accepts an international number', () => {
+  it('accepts an international number with +', () => {
     expect(isValidPhone('+27821234567')).toBe(true);
   });
 
   it('accepts numbers with spaces', () => {
     expect(isValidPhone('082 123 4567')).toBe(true);
+  });
+
+  it('accepts numbers with dashes', () => {
+    expect(isValidPhone('082-123-4567')).toBe(true);
   });
 
   it('rejects too-short numbers', () => {
@@ -56,5 +57,9 @@ describe('isValidPhone', () => {
 
   it('rejects alphabetic input', () => {
     expect(isValidPhone('abcdef')).toBe(false);
+  });
+
+  it('rejects empty string', () => {
+    expect(isValidPhone('')).toBe(false);
   });
 });

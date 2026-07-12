@@ -23,6 +23,8 @@ module.exports = {
       'react-native-screens',
       'react-native-keyboard-controller',
       '@tanstack/react-query',
+      '@react-native-async-storage/async-storage',
+      '@supabase/supabase-js',
     ].join('|') + '))',
   ],
   moduleNameMapper: {
