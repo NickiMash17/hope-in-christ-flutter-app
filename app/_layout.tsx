@@ -3,6 +3,7 @@ import { createAsyncStoragePersister } from "@tanstack/query-async-storage-persi
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { Stack } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
+import Constants from "expo-constants";
 import React, { useEffect, useState } from "react";
 import { Linking, Platform, StyleSheet, View } from "react-native";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
@@ -18,20 +19,23 @@ import { fonts } from "@/lib/fonts";
 import { StatusBar } from "expo-status-bar";
 import { SplashScreen as CustomSplashScreen } from "@/components/SplashScreen";
 
+// Sentry's native module is only present in EAS builds, not in Expo Go.
+const IS_EXPO_GO = Constants.appOwnership === "expo";
+
+if (!IS_EXPO_GO) {
+  Sentry.init({
+    dsn: process.env.EXPO_PUBLIC_SENTRY_DSN,
+    enabled: !!process.env.EXPO_PUBLIC_SENTRY_DSN,
+    tracesSampleRate: 0.2,
+    environment: process.env.NODE_ENV ?? "production",
+  });
+}
+
 // Persist the query cache to AsyncStorage so data is available on cold starts offline.
 const asyncStoragePersister = createAsyncStoragePersister({
   storage: AsyncStorage,
   key: "HICFAN_QUERY_CACHE",
   throttleTime: 1000,
-});
-
-// Crash reporting — set EXPO_PUBLIC_SENTRY_DSN in .env to activate.
-// When enabled, all unhandled JS errors are automatically captured.
-Sentry.init({
-  dsn: process.env.EXPO_PUBLIC_SENTRY_DSN,
-  enabled: !!process.env.EXPO_PUBLIC_SENTRY_DSN,
-  tracesSampleRate: 0.2,
-  environment: process.env.NODE_ENV ?? "production",
 });
 
 SplashScreen.preventAutoHideAsync();
@@ -113,7 +117,7 @@ function RootLayout() {
   );
 }
 
-export default Sentry.wrap(RootLayout);
+export default IS_EXPO_GO ? RootLayout : Sentry.wrap(RootLayout);
 
 const styles = StyleSheet.create({
   fill: { flex: 1 },
