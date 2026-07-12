@@ -23,9 +23,9 @@ import { MINISTRY_INFO, SCHEDULE } from "@/lib/ministry-data";
 import { useEvents, useSermons } from "@/lib/db";
 import { useIsLiveNow } from "@/lib/useIsLiveNow";
 import { PremiumStats } from "@/components/PremiumStats";
-import { FeaturedSermonSection } from "@/components/home/FeaturedSermonSection";
-import { ScheduleSection } from "@/components/home/ScheduleSection";
-import { LocationSection } from "@/components/home/LocationSection";
+import { FeaturedSermonSection } from "./home/FeaturedSermonSection";
+import { ScheduleSection } from "./home/ScheduleSection";
+import { LocationSection } from "./home/LocationSection";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { CONTENT_MAX_WIDTH, useResponsiveLayout } from "@/lib/layout";
 
