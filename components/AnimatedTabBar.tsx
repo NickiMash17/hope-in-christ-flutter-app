@@ -77,6 +77,9 @@ function TabButton({
       onPress={onPress}
       style={[styles.tabButton, { width: tabWidth }]}
       hitSlop={{ top: 8, bottom: 8 }}
+      accessibilityLabel={config.label}
+      accessibilityRole="tab"
+      accessibilityState={{ selected: focused }}
     >
       <Animated.View style={iconStyle}>
         <Ionicons

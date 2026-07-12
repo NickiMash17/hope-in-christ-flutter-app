@@ -1,10 +1,13 @@
-import { QueryClientProvider } from "@tanstack/react-query";
+import { PersistQueryClientProvider } from "@tanstack/react-query-persist-client";
+import { createAsyncStoragePersister } from "@tanstack/query-async-storage-persister";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 import { Stack } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
 import React, { useEffect, useState } from "react";
 import { Linking, Platform, StyleSheet, View } from "react-native";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { KeyboardProvider } from "react-native-keyboard-controller";
+import * as Sentry from "@sentry/react-native";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
 import { ThemeProvider } from "@/contexts/ThemeContext";
 import { AudioProvider, useAudioPlayer } from "@/contexts/AudioContext";
@@ -14,6 +17,22 @@ import { useFonts } from "expo-font";
 import { fonts } from "@/lib/fonts";
 import { StatusBar } from "expo-status-bar";
 import { SplashScreen as CustomSplashScreen } from "@/components/SplashScreen";
+
+// Persist the query cache to AsyncStorage so data is available on cold starts offline.
+const asyncStoragePersister = createAsyncStoragePersister({
+  storage: AsyncStorage,
+  key: "HICFAN_QUERY_CACHE",
+  throttleTime: 1000,
+});
+
+// Crash reporting — set EXPO_PUBLIC_SENTRY_DSN in .env to activate.
+// When enabled, all unhandled JS errors are automatically captured.
+Sentry.init({
+  dsn: process.env.EXPO_PUBLIC_SENTRY_DSN,
+  enabled: !!process.env.EXPO_PUBLIC_SENTRY_DSN,
+  tracesSampleRate: 0.2,
+  environment: process.env.NODE_ENV ?? "production",
+});
 
 SplashScreen.preventAutoHideAsync();
 
@@ -59,7 +78,7 @@ function RootLayoutNav() {
   );
 }
 
-export default function RootLayout() {
+function RootLayout() {
   const [fontsLoaded, fontError] = useFonts(fonts);
   const [showSplash, setShowSplash] = useState(true);
 
@@ -72,7 +91,10 @@ export default function RootLayout() {
   return (
     <ThemeProvider>
       <ErrorBoundary>
-        <QueryClientProvider client={queryClient}>
+        <PersistQueryClientProvider
+          client={queryClient}
+          persistOptions={{ persister: asyncStoragePersister, maxAge: 24 * 60 * 60 * 1000 }}
+        >
           <AudioProvider>
             <GestureHandlerRootView style={styles.fill}>
               <KeyboardProvider>
@@ -85,11 +107,13 @@ export default function RootLayout() {
               </KeyboardProvider>
             </GestureHandlerRootView>
           </AudioProvider>
-        </QueryClientProvider>
+        </PersistQueryClientProvider>
       </ErrorBoundary>
     </ThemeProvider>
   );
 }
+
+export default Sentry.wrap(RootLayout);
 
 const styles = StyleSheet.create({
   fill: { flex: 1 },

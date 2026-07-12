@@ -66,6 +66,8 @@ function FeaturedEventCard({
         styles.featuredCard,
         { transform: [{ scale: pressed ? 0.985 : 1 }] },
       ]}
+      accessibilityLabel={`Open event: ${event.title}. Tap to view details and register.`}
+      accessibilityRole="button"
     >
       <Image
         source={event.image_url ? { uri: event.image_url } : categoryImages[event.category] ?? categoryImages.Service}
@@ -176,6 +178,8 @@ function EventCard({
         styles.eventCard,
         { transform: [{ scale: pressed ? 0.98 : 1 }] },
       ]}
+      accessibilityLabel={`Open event: ${event.title} on ${event.date} at ${event.time}`}
+      accessibilityRole="button"
     >
       <Image
         source={event.image_url ? { uri: event.image_url } : categoryImages[event.category] ?? categoryImages.Service}
@@ -346,6 +350,8 @@ export default function EventsScreen() {
             <Pressable
               onPress={() => refetch()}
               style={({ pressed }) => [styles.retryBtn, { opacity: pressed ? 0.8 : 1 }]}
+              accessibilityLabel="Retry loading events"
+              accessibilityRole="button"
             >
               <LinearGradient
                 colors={[Colors.primary, Colors.accentBlue]}
@@ -371,6 +377,10 @@ export default function EventsScreen() {
               { paddingBottom: 100, paddingHorizontal: layout.horizontalPadding },
             ]}
             showsVerticalScrollIndicator={false}
+            removeClippedSubviews={Platform.OS === 'android'}
+            maxToRenderPerBatch={6}
+            initialNumToRender={4}
+            windowSize={8}
             refreshControl={
               <RefreshControl
                 refreshing={refreshing}

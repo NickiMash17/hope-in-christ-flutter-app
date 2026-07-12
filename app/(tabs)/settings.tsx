@@ -299,6 +299,9 @@ export default function SettingsScreen() {
                   <Pressable
                     style={styles.settingContent}
                     onPress={() => handlePress(option.action)}
+                    accessibilityLabel={option.title}
+                    accessibilityHint={option.subtitle}
+                    accessibilityRole="button"
                   >
                     <View style={styles.settingLeft}>
                       <View
@@ -351,6 +354,9 @@ export default function SettingsScreen() {
                   <Pressable
                     style={styles.settingContent}
                     onPress={() => handlePress(option.action)}
+                    accessibilityLabel={option.title}
+                    accessibilityHint={option.subtitle}
+                    accessibilityRole="button"
                   >
                     <View style={styles.settingLeft}>
                       <View

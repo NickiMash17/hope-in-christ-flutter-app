@@ -89,6 +89,9 @@ function PrayerCard({
         <Pressable
           onPress={onPray}
           disabled={hasPrayed}
+          accessibilityLabel={hasPrayed ? `You prayed for ${prayer.name}` : `Mark that you prayed for ${prayer.name}`}
+          accessibilityRole="button"
+          accessibilityState={{ disabled: hasPrayed }}
           style={[
             styles.prayButton,
             {
@@ -172,7 +175,7 @@ export default function CommunityScreen() {
       if (Platform.OS !== "web") Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
       setPrayedIds((prev) => new Set([...prev, prayer.id]));
       try {
-        await incrementPrayerCount(prayer.id, prayer.prayer_count);
+        await incrementPrayerCount(prayer.id);
       } catch {
         setPrayedIds((prev) => {
           const next = new Set(prev);
@@ -278,6 +281,8 @@ export default function CommunityScreen() {
           router.push("/ministry-connect");
         }}
         style={({ pressed }) => ({ opacity: pressed ? 0.88 : 1, marginBottom: 10 })}
+        accessibilityLabel="Connect with the ministry — join WhatsApp groups, seek counsel, get info"
+        accessibilityRole="button"
       >
         <View
           style={[
@@ -312,6 +317,8 @@ export default function CommunityScreen() {
           setShowForm((v) => !v);
         }}
         style={({ pressed }) => ({ opacity: pressed ? 0.9 : 1 })}
+        accessibilityLabel={showForm ? "Cancel prayer request form" : "Share a prayer request"}
+        accessibilityRole="button"
       >
         <LinearGradient
           colors={[Colors.primary, Colors.accentBlue]}
@@ -360,6 +367,8 @@ export default function CommunityScreen() {
                   setShowForm(false);
                 }}
                 style={({ pressed }) => ({ opacity: pressed ? 0.85 : 1 })}
+                accessibilityLabel="Done, close prayer form"
+                accessibilityRole="button"
               >
                 <LinearGradient
                   colors={[Colors.primary, Colors.accentBlue]}
@@ -386,6 +395,8 @@ export default function CommunityScreen() {
               <Pressable
                 onPress={() => setSubmitResult(null)}
                 style={({ pressed }) => ({ opacity: pressed ? 0.85 : 1 })}
+                accessibilityLabel="Try again"
+                accessibilityRole="button"
               >
                 <LinearGradient
                   colors={["#e74c3c", "#c0392b"]}
@@ -482,6 +493,9 @@ export default function CommunityScreen() {
                 onPress={handleSubmit}
                 disabled={isSubmitting}
                 style={[styles.submitButton, { opacity: isSubmitting ? 0.7 : 1 }]}
+                accessibilityLabel={isSubmitting ? "Submitting prayer request" : "Submit prayer request"}
+                accessibilityRole="button"
+                accessibilityState={{ disabled: isSubmitting }}
               >
                 <LinearGradient
                   colors={[Colors.primary, Colors.accentBlue]}

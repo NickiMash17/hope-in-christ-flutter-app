@@ -62,6 +62,8 @@ function FeaturedSermonCard({ sermon, colors }: { sermon: Sermon; colors: typeof
         styles.featuredCard,
         { transform: [{ scale: pressed ? 0.985 : 1 }] },
       ]}
+      accessibilityLabel={`Listen to ${sermon.title} by ${sermon.speaker}`}
+      accessibilityRole="button"
     >
       <Image
         source={sermonImage(sermon.id, sermon.thumbnail_url)}
@@ -153,6 +155,8 @@ function SermonCard({
           Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
         router.push({ pathname: "/sermon/[id]", params: { id: sermon.id } });
       }}
+      accessibilityLabel={`Open sermon: ${sermon.title} by ${sermon.speaker}`}
+      accessibilityRole="button"
       style={({ pressed }) => [
         styles.sermonCard,
         {
@@ -239,6 +243,8 @@ function RecordingsBanner({ isDark, colors }: { isDark: boolean; colors: typeof 
         Linking.openURL("https://x.com/HicfanMin");
       }}
       style={({ pressed }) => ({ opacity: pressed ? 0.85 : 1 })}
+      accessibilityLabel="Browse audio sermons on X (Twitter)"
+      accessibilityRole="link"
     >
       <LinearGradient
         colors={cardColors}
@@ -319,7 +325,11 @@ export default function SermonsScreen() {
             onChangeText={setSearch}
           />
           {!!search && (
-            <Pressable onPress={() => setSearch("")}>
+            <Pressable
+              onPress={() => setSearch("")}
+              accessibilityLabel="Clear search"
+              accessibilityRole="button"
+            >
               <Ionicons
                 name="close-circle"
                 size={18}
@@ -338,6 +348,9 @@ export default function SermonsScreen() {
                 if (Platform.OS !== "web") Haptics.selectionAsync();
                 setSelectedCategory(cat);
               }}
+              accessibilityLabel={`Filter by ${cat}`}
+              accessibilityRole="button"
+              accessibilityState={{ selected: selectedCategory === cat }}
               style={[
                 styles.categoryChip,
                 {
@@ -457,6 +470,8 @@ export default function SermonsScreen() {
             <Pressable
               onPress={() => refetch()}
               style={({ pressed }) => [styles.retryBtn, { opacity: pressed ? 0.8 : 1 }]}
+              accessibilityLabel="Retry loading sermons"
+              accessibilityRole="button"
             >
               <LinearGradient
                 colors={[Colors.primary, Colors.accentBlue]}
@@ -482,6 +497,10 @@ export default function SermonsScreen() {
             { paddingBottom: 100, paddingHorizontal: layout.horizontalPadding },
           ]}
           showsVerticalScrollIndicator={false}
+          removeClippedSubviews={Platform.OS === 'android'}
+          maxToRenderPerBatch={8}
+          initialNumToRender={6}
+          windowSize={10}
           refreshControl={
             <RefreshControl
               refreshing={refreshing}

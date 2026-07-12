@@ -54,7 +54,8 @@
           "color": "#5B2C8E",
           "sounds": []
         }
-      ]
+      ],
+      "@sentry/react-native"
     ],
     "experiments": {
       "typedRoutes": true,

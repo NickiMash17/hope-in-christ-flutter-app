@@ -23,22 +23,12 @@ import { useTheme } from '@/lib/useTheme';
 import { useChatMessages, sendChatMessage } from '@/lib/db';
 import type { ChatMessage } from '@/lib/supabase';
 import { useResponsiveLayout } from '@/lib/layout';
+import { filterProfanity } from '@/lib/profanity';
 
 const CHANNEL_INFO: Record<string, { name: string; color: string }> = {
   prayer: { name: 'Prayer Requests', color: Colors.primary },
   general: { name: 'General Chat', color: Colors.accentBlue },
 };
-
-const PROFANITY_LIST = ['damn', 'hell', 'crap'];
-
-function filterProfanity(text: string): string {
-  let filtered = text;
-  PROFANITY_LIST.forEach(word => {
-    const regex = new RegExp(`\\b${word}\\b`, 'gi');
-    filtered = filtered.replace(regex, '***');
-  });
-  return filtered;
-}
 
 function MessageBubble({
   message,
@@ -48,7 +38,7 @@ function MessageBubble({
 }: {
   message: ChatMessage;
   isOwn: boolean;
-  colors: any;
+  colors: typeof Colors.light;
   isDark: boolean;
 }) {
   const channelColor = CHANNEL_INFO[message.channel]?.color || Colors.primary;
@@ -178,7 +168,7 @@ export default function ChatScreen() {
             { paddingTop: (Platform.OS === 'web' ? webTopInset : insets.top) + 4 },
           ]}
         >
-          <Pressable onPress={() => router.back()} style={styles.backButton}>
+          <Pressable onPress={() => router.back()} style={styles.backButton} accessibilityLabel="Go back" accessibilityRole="button">
             <Ionicons name="chevron-back" size={24} color={colors.text} />
           </Pressable>
           <Text style={[styles.navTitle, { color: colors.text }]}>{info.name}</Text>
@@ -216,6 +206,9 @@ export default function ChatScreen() {
                 { backgroundColor: info.color, opacity: nicknameText.trim() ? 1 : 0.5 },
               ]}
               disabled={!nicknameText.trim()}
+              accessibilityLabel="Join chat"
+              accessibilityRole="button"
+              accessibilityState={{ disabled: !nicknameText.trim() }}
             >
               <Text style={styles.nicknameButtonText}>Join Chat</Text>
             </Pressable>
@@ -265,7 +258,12 @@ export default function ChatScreen() {
               data={messages}
               keyExtractor={item => item.id}
               renderItem={({ item }) => (
-                <Pressable onLongPress={() => handleReport()}>
+                <Pressable
+                  onLongPress={() => handleReport()}
+                  accessibilityLabel={`Message from ${item.nickname}: ${item.text}`}
+                  accessibilityHint="Long press to report this message"
+                  accessibilityRole="text"
+                >
                   <MessageBubble
                     message={item}
                     isOwn={item.nickname === nickname}
@@ -341,6 +339,9 @@ export default function ChatScreen() {
                 },
               ]}
               disabled={!inputText.trim() || isSending}
+              accessibilityLabel={isSending ? "Sending message" : "Send message"}
+              accessibilityRole="button"
+              accessibilityState={{ disabled: !inputText.trim() || isSending }}
             >
               {isSending ? (
                 <ActivityIndicator size="small" color="#fff" />
