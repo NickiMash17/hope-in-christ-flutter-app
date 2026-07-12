@@ -37,7 +37,12 @@ export async function scheduleServiceReminders(): Promise<void> {
     await Notifications.scheduleNotificationAsync({
       identifier: `service-${s.id}`,
       content: { title: s.title, body: s.body, sound: true },
-      trigger: { weekday: s.weekday, hour: s.hour, minute: s.minute, repeats: true } as any,
+      trigger: {
+        type: Notifications.SchedulableTriggerInputTypes.WEEKLY,
+        weekday: s.weekday,
+        hour: s.hour,
+        minute: s.minute,
+      },
     });
   }
 }

@@ -90,8 +90,7 @@ export default function LiveStreamScreen() {
       Alert.alert("Not Available", "Notifications are not supported on web.");
       return;
     }
-    if (Platform.OS !== "web")
-      Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
     const granted = await requestNotificationPermission();
     if (!granted) {
       Alert.alert(

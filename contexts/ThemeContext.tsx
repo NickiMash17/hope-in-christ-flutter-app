@@ -1,5 +1,4 @@
 import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
-import { useColorScheme } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import Colors from '@/constants/colors';
 
@@ -48,7 +47,6 @@ interface ThemeProviderProps {
 
 export function ThemeProvider({ children }: ThemeProviderProps) {
   const [theme, setThemeState] = useState<Theme>('light');
-  const systemColorScheme = useColorScheme();
 
   // Load saved theme on mount
   useEffect(() => {
@@ -61,16 +59,16 @@ export function ThemeProvider({ children }: ThemeProviderProps) {
       if (savedTheme === 'light' || savedTheme === 'dark') {
         setThemeState(savedTheme);
       }
-    } catch (error) {
-      console.log('Error loading theme:', error);
+    } catch {
+      // silently fall back to default light theme
     }
   };
 
   const saveTheme = async (newTheme: Theme) => {
     try {
       await AsyncStorage.setItem(THEME_STORAGE_KEY, newTheme);
-    } catch (error) {
-      console.log('Error saving theme:', error);
+    } catch {
+      // silently ignore — preference not persisted this session
     }
   };
 

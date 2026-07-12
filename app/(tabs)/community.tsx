@@ -29,7 +29,6 @@ import {
 import type { PrayerRequest } from "@/lib/supabase";
 import { SkeletonLoader } from "@/components/SkeletonLoader";
 
-// eslint-disable-next-line @typescript-eslint/no-var-requires
 const communityHero = require("@/assets/new/worship team 2.jpeg") as number;
 
 function timeAgo(dateStr: string): string {
@@ -55,7 +54,7 @@ function PrayerCard({
   hasPrayed: boolean;
   onPray: () => void;
   isDark: boolean;
-  colors: any;
+  colors: typeof Colors.light;
 }) {
   return (
     <View

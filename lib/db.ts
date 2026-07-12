@@ -19,7 +19,10 @@ async function fetchSermonById(id: string): Promise<Sermon | null> {
     .select('*')
     .eq('id', id)
     .single();
-  if (error) return null;
+  if (error) {
+    if (error.code === 'PGRST116') return null;
+    throw error;
+  }
   return data;
 }
 
@@ -57,7 +60,10 @@ async function fetchEventById(id: string): Promise<Event | null> {
     .select('*')
     .eq('id', id)
     .single();
-  if (error) return null;
+  if (error) {
+    if (error.code === 'PGRST116') return null;
+    throw error;
+  }
   return data;
 }
 

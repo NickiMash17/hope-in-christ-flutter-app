@@ -198,7 +198,7 @@ function BotBubble({
   text: string;
   visible: boolean;
   isDark: boolean;
-  colors: any;
+  colors: typeof Colors.light;
 }) {
   const opacity = useRef(new Animated.Value(0)).current;
   const translateY = useRef(new Animated.Value(8)).current;
@@ -210,7 +210,7 @@ function BotBubble({
         Animated.timing(translateY, { toValue: 0, duration: 280, useNativeDriver: true }),
       ]).start();
     }
-  }, [visible]);
+  }, [visible, opacity, translateY]);
 
   if (!visible) return null;
 
@@ -240,7 +240,7 @@ function UserBubble({ text }: { text: string }) {
       Animated.timing(opacity, { toValue: 1, duration: 220, useNativeDriver: true }),
       Animated.timing(translateY, { toValue: 0, duration: 220, useNativeDriver: true }),
     ]).start();
-  }, []);
+  }, [opacity, translateY]);
 
   return (
     <Animated.View style={[styles.userRow, { opacity, transform: [{ translateY }] }]}>
@@ -271,21 +271,14 @@ export default function MinistryConnectScreen() {
 
   const [currentStep, setCurrentStep] = useState<StepKey>("menu");
   const [messages, setMessages] = useState<ConversationEntry[]>([]);
-  const [shownBotCount, setShownBotCount] = useState(0);
   const [showReplies, setShowReplies] = useState(false);
   const [isTyping, setIsTyping] = useState(true);
-
-  // Load the first step on mount
-  useEffect(() => {
-    loadStep("menu", null);
-  }, []);
 
   const loadStep = useCallback((step: StepKey, userLabel: string | null) => {
     const stepData = STEPS[step];
     setCurrentStep(step);
     setShowReplies(false);
     setIsTyping(true);
-    setShownBotCount(0);
 
     const newEntries: ConversationEntry[] = [];
     if (userLabel) {
@@ -297,7 +290,6 @@ export default function MinistryConnectScreen() {
     // Reveal bot messages one by one
     stepData.messages.forEach((msg, i) => {
       setTimeout(() => {
-        setShownBotCount(i + 1);
         setMessages((prev) => [
           ...prev,
           { id: `bot-${Date.now()}-${i}`, type: "bot", text: msg.text },
@@ -309,6 +301,11 @@ export default function MinistryConnectScreen() {
       }, msg.delay + (userLabel ? 400 : 0));
     });
   }, []);
+
+  // Load the first step on mount
+  useEffect(() => {
+    loadStep("menu", null);
+  }, [loadStep]);
 
   const handleReply = useCallback(
     (reply: QuickReply) => {
@@ -520,11 +517,11 @@ export default function MinistryConnectScreen() {
 // ── Typing dots ───────────────────────────────────────────────────────────────
 
 function TypingDots() {
-  const anims = [
-    useRef(new Animated.Value(0)).current,
-    useRef(new Animated.Value(0)).current,
-    useRef(new Animated.Value(0)).current,
-  ];
+  const anims = useRef([
+    new Animated.Value(0),
+    new Animated.Value(0),
+    new Animated.Value(0),
+  ]).current;
 
   useEffect(() => {
     const sequence = anims.map((anim, i) =>
@@ -541,7 +538,7 @@ function TypingDots() {
     const all = Animated.parallel(sequence);
     all.start();
     return () => all.stop();
-  }, []);
+  }, [anims]);
 
   return (
     <View style={styles.dots}>

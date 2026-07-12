@@ -316,7 +316,6 @@ export const ColorUtils = {
   generateGradient: (baseColor: string, steps: number = 3) => {
     const colors = [];
     for (let i = 0; i < steps; i++) {
-      const factor = i / (steps - 1);
       if (i === 0) {
         colors.push(ColorUtils.lighten(baseColor, 20));
       } else if (i === steps - 1) {
